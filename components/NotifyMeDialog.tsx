@@ -58,6 +58,7 @@ export function NotifyMeForm({ source }: INotifyMeFormProps) {
 
   const schema = z.object({
     email: z.string().trim().email(t('invalidEmail')),
+    website: z.string(),
   });
 
   const {
@@ -67,18 +68,20 @@ export function NotifyMeForm({ source }: INotifyMeFormProps) {
     formState: { errors },
   } = useForm<z.infer<typeof schema>>({
     resolver: zodResolver(schema),
-    defaultValues: { email: '' },
+    defaultValues: { email: '', website: '' },
     mode: 'onSubmit',
   });
 
   const onSubmit = handleSubmit((data) => {
     startTransition(async () => {
-      const result = await subscribe({ email: data.email, locale, source });
+      const result = await subscribe({ ...data, locale, source });
       if (result.ok) {
         reset();
         setIsEnlisted(true);
       } else {
-        toast.error(t('error'));
+        toast.error(
+          result.error === 'rate_limited' ? t('rateLimited') : t('error')
+        );
       }
     });
   });
@@ -112,6 +115,15 @@ export function NotifyMeForm({ source }: INotifyMeFormProps) {
           </p>
         )}
       </div>
+
+      <input
+        type="text"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden
+        className="sr-only"
+        {...register('website')}
+      />
 
       <Button
         type="submit"

@@ -1,5 +1,8 @@
 'use server';
 
+import { headers } from 'next/headers';
+import { Ratelimit } from '@upstash/ratelimit';
+import { Redis } from '@upstash/redis';
 import { z } from 'zod';
 import { EMAIL_FROM, RESEND_AUDIENCE_ID, getResend } from '@/lib/email/resend';
 import { signUnsubscribeToken } from '@/lib/email/unsubscribeToken';
@@ -8,6 +11,7 @@ import { SUPPORT_EMAIL, getAppUrl } from '@/lib/i18n/brand';
 
 const subscribeSchema = z.object({
   email: z.string().trim().email(),
+  website: z.string().max(256).optional(),
   locale: z.string().min(2).max(5),
   source: z.string().max(64).optional(),
 });
@@ -16,7 +20,9 @@ export type ISubscribeInput = z.infer<typeof subscribeSchema>;
 
 export type ISubscribeResult =
   | { ok: true }
-  | { ok: false; error: 'invalid_email' | 'server_error' };
+  | { ok: false; error: 'invalid_email' | 'rate_limited' | 'server_error' };
+
+const subscribeRateLimit = createSubscribeRateLimit();
 
 export async function subscribe(
   input: ISubscribeInput
@@ -26,7 +32,15 @@ export async function subscribe(
     return { ok: false, error: 'invalid_email' };
   }
 
-  const { email, locale, source } = parsed.data;
+  const { email, website, locale, source } = parsed.data;
+
+  if (website) {
+    return { ok: true };
+  }
+
+  if (await isRateLimited()) {
+    return { ok: false, error: 'rate_limited' };
+  }
 
   let resend: ReturnType<typeof getResend>;
   try {
@@ -111,6 +125,34 @@ export async function subscribe(
       err,
     });
     return { ok: false, error: 'server_error' };
+  }
+}
+
+function createSubscribeRateLimit(): Ratelimit | null {
+  const url = process.env.UPSTASH_REDIS_REST_URL ?? process.env.KV_REST_API_URL;
+  const token =
+    process.env.UPSTASH_REDIS_REST_TOKEN ?? process.env.KV_REST_API_TOKEN;
+  if (!url || !token) return null;
+
+  return new Ratelimit({
+    redis: new Redis({ url, token }),
+    limiter: Ratelimit.slidingWindow(5, '10 m'),
+    prefix: 'subscribe',
+  });
+}
+
+async function isRateLimited(): Promise<boolean> {
+  if (!subscribeRateLimit) return false;
+
+  const ip = (await headers()).get('x-forwarded-for')?.split(',')[0]?.trim();
+  if (!ip) return false;
+
+  try {
+    const { success } = await subscribeRateLimit.limit(ip);
+    return !success;
+  } catch (err) {
+    console.warn('[subscribe] rate limit check failed', err);
+    return false;
   }
 }
 

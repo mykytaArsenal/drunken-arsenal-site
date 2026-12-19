@@ -178,6 +178,7 @@
     "enlisted": "Enlisted",
     "success": "You're on the list, commander.",
     "error": "Something jammed. Try again?",
+    "rateLimited": "Too many attempts. Try again in a few minutes.",
     "invalidEmail": "That email looks off.",
     "privacyNote": "No spam. Unsubscribe any time.",
     "or": "or",
