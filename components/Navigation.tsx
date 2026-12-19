@@ -28,9 +28,6 @@ export function Navigation() {
               width={60}
               height={32}
             />
-            <span className="hidden sm:block font-stamp text-[0.7rem] tracking-[0.15em] text-amber uppercase">
-              // Explosive Fun!
-            </span>
           </Link>
 
           <div className="hidden md:flex justify-center gap-8 font-stamp uppercase tracking-[0.12em] text-xs">

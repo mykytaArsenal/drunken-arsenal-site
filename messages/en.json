@@ -51,9 +51,9 @@
         "title": "Development",
         "text": "Several game iterations, first playtests, feedback collected."
       },
-      "now": {
-        "date": "September 2026",
-        "title": "We are here",
+      "launch": {
+        "date": "Spring 2027",
+        "title": "Launch",
         "text": "Final version of Shotwave and Early Bird launch."
       },
       "printRun": {
@@ -75,7 +75,7 @@
     "earlyBirdPrice": "Early Bird price",
     "earlyBirdOffer": "First {limit} Early Birds — {discount}% off",
     "regularPrice": "Regular price: {price}",
-    "buyEarlyBird": "Buy as Early Bird",
+    "reserveEarlyBird": "Reserve Early Bird spot",
     "notifyDescription": "Drop your email — we'll write as soon as Shotwave goes on sale. The first {limit} Early Birds get {discount}% off."
   },
   "arsenal": {
@@ -87,9 +87,9 @@
         "name": "Shot Mine",
         "description": "A tactical mine with 8 shot glasses and the Shotwave game inside. Hit the trigger — the mine bursts open and 8 shot-glass petals pop out."
       },
-      "ice-grenade": {
-        "name": "Ice Grenade",
-        "description": "An ice mold shaped like a hand grenade. Chill your drinks with frag-shaped ice."
+      "pineapple-ice-mold": {
+        "name": "Pineapple Ice Mold",
+        "description": "An ice mold shaped like a pineapple. Chill your drinks with pineapple-shaped ice."
       },
       "artillery-shell-155": {
         "name": "155mm Shell",
@@ -190,6 +190,7 @@
     "support": "Support",
     "contact": "Contact Us",
     "instagram": "Instagram",
+    "tiktok": "TikTok",
     "legal": "Legal",
     "privacy": "Privacy Policy",
     "cookies": "Cookie Policy",

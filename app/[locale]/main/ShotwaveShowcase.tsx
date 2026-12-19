@@ -24,7 +24,7 @@ type IShotwaveShowcaseProps = {
 
 const ROADMAP: { key: string; status: IRoadmapStatus }[] = [
   { key: 'development', status: 'done' },
-  { key: 'now', status: 'current' },
+  { key: 'launch', status: 'current' },
   { key: 'printRun', status: 'planned' },
   { key: 'accessories', status: 'planned' },
   { key: 'expansion', status: 'planned' },

@@ -180,7 +180,7 @@ export function EarlyBirdButton({
       description={t('notifyDescription', EARLY_BIRD_OFFER)}
     >
       <Button size="xl" variant="primary" className={className}>
-        {t('buyEarlyBird')}
+        {t('reserveEarlyBird')}
       </Button>
     </NotifyMeDialog>
   );

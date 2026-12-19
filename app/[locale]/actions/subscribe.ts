@@ -4,18 +4,13 @@ import { z } from 'zod';
 import { EMAIL_FROM, RESEND_AUDIENCE_ID, getResend } from '@/lib/email/resend';
 import { signUnsubscribeToken } from '@/lib/email/unsubscribeToken';
 import { buildWelcomeEmail } from '@/lib/email/welcome';
-import { SUPPORT_EMAIL } from '@/lib/i18n/brand';
+import { SUPPORT_EMAIL, getAppUrl } from '@/lib/i18n/brand';
 
 const subscribeSchema = z.object({
   email: z.string().trim().email(),
   locale: z.string().min(2).max(5),
   source: z.string().max(64).optional(),
 });
-
-function getAppUrl(): string {
-  const raw = process.env.APP_URL ?? 'https://drunkenarsenal.com';
-  return raw.replace(/\/+$/, '');
-}
 
 export type ISubscribeInput = z.infer<typeof subscribeSchema>;
 

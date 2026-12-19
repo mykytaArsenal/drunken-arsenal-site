@@ -1,7 +1,12 @@
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { IubendaPolicyLink } from '@/components/IubendaPolicyLink';
-import { INSTAGRAM_URL, PRODUCT_NAME, SUPPORT_EMAIL } from '@/lib/i18n/brand';
+import {
+  INSTAGRAM_URL,
+  PRODUCT_NAME,
+  SUPPORT_EMAIL,
+  TIKTOK_URL,
+} from '@/lib/i18n/brand';
 
 const LINK_CLASS =
   'inline-block py-2 md:py-0 text-ink/80 hover:text-rust-bright transition-colors';
@@ -72,6 +77,16 @@ export async function Footer() {
                   · {t('footer.instagram')}
                 </a>
               </li>
+              <li>
+                <a
+                  href={TIKTOK_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={LINK_CLASS}
+                >
+                  · {t('footer.tiktok')}
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -107,9 +122,7 @@ export async function Footer() {
             &copy; {new Date().getFullYear()} Drunken Arsenal.{' '}
             {t('footer.rights')}
           </p>
-          <p className="tracking-[0.2em] text-rust">
-            // EXPLOSIVE FUN! · v0.1 · 2026
-          </p>
+          <p className="tracking-[0.2em] text-rust">// v0.1 · 2026</p>
         </div>
       </div>
     </footer>

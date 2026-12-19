@@ -29,7 +29,7 @@ const MOCK_PRODUCTS: IProduct[] = [
     slug: 'shot-wave-game',
     description:
       'The ultimate tactical drinking game. Deploy your shots, dodge incoming fire, and outmaneuver your opponents in this military-inspired party game.',
-    price: 4999,
+    price: 5000,
     category: 'game',
     stock: 100,
     images: [
@@ -58,11 +58,11 @@ const MOCK_PRODUCTS: IProduct[] = [
     updatedAt: new Date(),
   },
   {
-    id: 'ice-grenade',
-    name: 'Ice Grenade',
-    slug: 'ice-grenade',
+    id: 'pineapple-ice-mold',
+    name: 'Pineapple Ice Mold',
+    slug: 'pineapple-ice-mold',
     description:
-      'An ice mold shaped like a hand grenade. Chill your drinks with frag-shaped ice.',
+      'An ice mold shaped like a pineapple. Chill your drinks with pineapple-shaped ice.',
     price: 0,
     category: 'accessory',
     stock: 0,
@@ -94,8 +94,7 @@ export async function getAllProducts(): Promise<IProduct[]> {
 
 export function formatPrice(
   priceInCents: number,
-  currency: ICurrency = 'USD'
+  currency: ICurrency = 'EUR'
 ): string {
-  const priceInDollars = priceInCents / 100;
-  return formatPriceWithCurrency(priceInDollars, currency);
+  return formatPriceWithCurrency(priceInCents / 100, currency);
 }

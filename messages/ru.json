@@ -51,9 +51,9 @@
         "title": "Разработка",
         "text": "Несколько итераций игры, первые плейтесты, сбор отзывов."
       },
-      "now": {
-        "date": "Сентябрь 2026",
-        "title": "Мы здесь",
+      "launch": {
+        "date": "Весна 2027",
+        "title": "Запуск",
         "text": "Финальная версия Shotwave и старт Early Bird."
       },
       "printRun": {
@@ -75,7 +75,7 @@
     "earlyBirdPrice": "Цена Early Bird",
     "earlyBirdOffer": "Первым {limit} Early Birds — скидка {discount}%",
     "regularPrice": "Обычная цена: {price}",
-    "buyEarlyBird": "Купить по цене Early Bird",
+    "reserveEarlyBird": "Занять место Early Bird",
     "notifyDescription": "Оставь email — напишем, как только Shotwave поступит в продажу. Первым {limit} Early Birds — скидка {discount}%."
   },
   "arsenal": {
@@ -87,9 +87,9 @@
         "name": "Шот-мина",
         "description": "Тактическая мина: внутри 8 шотов и игра Shotwave. Жмёшь на взрыватель — мина раскрывается и выпускает 8 лепестков-шотов."
       },
-      "ice-grenade": {
-        "name": "Ледяная граната",
-        "description": "Форма для льда в виде гранаты. Лёд, который выглядит как боеприпас."
+      "pineapple-ice-mold": {
+        "name": "Ледяной ананас",
+        "description": "Форма для льда в виде ананаса. Лёд, который выглядит как ананас."
       },
       "artillery-shell-155": {
         "name": "Снаряд 155 мм",
@@ -190,6 +190,7 @@
     "support": "Поддержка",
     "contact": "Связаться с нами",
     "instagram": "Instagram",
+    "tiktok": "TikTok",
     "legal": "Правовая информация",
     "privacy": "Политика конфиденциальности",
     "cookies": "Политика cookies",

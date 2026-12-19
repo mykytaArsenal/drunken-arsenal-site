@@ -1,23 +1,23 @@
-export const currencies = ['USD'] as const;
+export const currencies = ['EUR'] as const;
 export type ICurrency = (typeof currencies)[number];
 
-export const defaultCurrency: ICurrency = 'USD';
+export const defaultCurrency: ICurrency = 'EUR';
 
 export const currencySymbols: Record<ICurrency, string> = {
-  USD: '$',
+  EUR: '€',
 };
 
 // Conversion rates (in production, these would come from an API)
 export const conversionRates: Record<ICurrency, number> = {
-  USD: 1,
+  EUR: 1,
 };
 
-export function convertPrice(priceInUSD: number, currency: ICurrency): number {
-  return priceInUSD * conversionRates[currency];
+export function convertPrice(price: number, currency: ICurrency): number {
+  return price * conversionRates[currency];
 }
 
-export function formatPrice(priceInUSD: number, currency: ICurrency): string {
-  const convertedPrice = convertPrice(priceInUSD, currency);
+export function formatPrice(price: number, currency: ICurrency): string {
+  const convertedPrice = convertPrice(price, currency);
   const symbol = currencySymbols[currency];
 
   return `${symbol}${convertedPrice.toFixed(2)}`;

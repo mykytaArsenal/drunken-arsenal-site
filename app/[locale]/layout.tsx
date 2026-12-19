@@ -12,6 +12,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Analytics } from '@vercel/analytics/next';
 import { Metadata } from 'next';
 import { Russo_One, Oswald, PT_Mono, IBM_Plex_Mono } from 'next/font/google';
+import { BRAND, getAppUrl } from '@/lib/i18n/brand';
 
 const russoOne = Russo_One({
   subsets: ['latin', 'cyrillic'],
@@ -41,13 +42,26 @@ const ibmPlexMono = IBM_Plex_Mono({
   display: 'swap',
 });
 
+const TITLE = 'Drunken Arsenal — Shotwave tactical party game';
+const DESCRIPTION =
+  'Drunken Arsenal — military-themed novelty barware & party games. Premium gifting for tactical evenings.';
+
 export const metadata: Metadata = {
+  metadataBase: new URL(getAppUrl()),
   title: {
-    default: 'Drunken Arsenal — Explosive Fun!',
+    default: TITLE,
     template: '%s | Drunken Arsenal',
   },
-  description:
-    'Drunken Arsenal — military-themed novelty barware & party games. Premium gifting for tactical evenings.',
+  description: DESCRIPTION,
+  openGraph: {
+    type: 'website',
+    siteName: BRAND,
+    title: TITLE,
+    description: DESCRIPTION,
+  },
+  twitter: {
+    card: 'summary_large_image',
+  },
 };
 
 export function generateStaticParams() {
